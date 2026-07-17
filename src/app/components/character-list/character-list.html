@@ -1,0 +1,51 @@
+<div class="container my-4">
+    <h1 class="mb-4">Catálogo de Personajes</h1>
+
+    <input type="text" class="form-control mb-4" placeholder="Buscar personaje por nombre..." [(ngModel)]="searchTerm"
+        (input)="buscar()" />
+
+    <div class="alert alert-danger" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <div class="text-center my-5" *ngIf="isLoading">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Cargando...</span>
+        </div>
+    </div>
+
+    <div class="row g-3" *ngIf="!isLoading">
+        <div class="col-md-3 col-sm-6" *ngFor="let personaje of characters">
+            <div class="card h-100">
+                <img [src]="personaje.image" [alt]="personaje.name" class="card-img-top"
+                    style="height: 220px; object-fit: contain;" />
+                <div class="card-body">
+                    <h5 class="card-title">{{ personaje.name }}</h5>
+                    <p class="card-text mb-1">
+                        <strong>Raza:</strong> {{ personaje.race | titlecase }}
+                    </p>
+                    <p class="card-text mb-1">
+                        <strong>Género:</strong> {{ personaje.gender | titlecase }}
+                    </p>
+                    <p class="card-text mb-1">
+                        <strong>Afiliación:</strong> {{ personaje.affiliation }}
+                    </p>
+                    <p class="card-text small">
+                        {{ personaje.description | slice:0:100 }}...
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <a [routerLink]="['/personaje', personaje.id]" class="btn btn-primary w-100">Ver Detalle</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center align-items-center gap-3 my-4" *ngIf="!searchTerm && !isLoading">
+        <button class="btn btn-outline-primary" (click)="paginaAnterior()" [disabled]="currentPage === 1">
+            Anterior
+        </button>
+        <span>Página {{ currentPage }} de {{ totalPages }}</span>
+        <button class="btn btn-outline-primary" (click)="paginaSiguiente()" [disabled]="currentPage === totalPages">
+            Siguiente
+        </button>
+    </div>
+</div>
